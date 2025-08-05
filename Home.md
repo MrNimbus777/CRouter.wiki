@@ -1,4 +1,4 @@
-# Welcome to CRouter - a Powerfull C++ Web Framework!
+# Documentation
 
 ## Simple setup
 
