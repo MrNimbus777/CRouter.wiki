@@ -12,8 +12,9 @@ The configuration file (.env) contains "DEFAULT_REQUEST_HANDLER=true" setting. I
 > Note: Remember that files are served from the **/public/** folder as root folder, therefore any references inside your static files should look like:
 ```html
 <img src="/images/cat.png">
+<script src="/script.js"></script>
 ```
-> This requires file .../public/images/cat.png to exist.
+> This requires files */public/images/cat.png* and */public/script.js* to exist.
 
 ## Plugin system
 > **Requires** A compiler that supports g++ command (CLang, GCC...)
