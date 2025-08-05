@@ -9,9 +9,14 @@ If you don't need any plugins simply erase all the files from **/app/handlers/**
 
 ## Static files serving
 The configuration file (.env) contains "DEFAULT_REQUEST_HANDLER=true" setting. In order to have a default static file serving feature you must keep this setting to true, otherwise app will generate a file named **"/app/custom_default_request_handler.cpp"** that will contain an example **handle()** function that you can edit by your need.
+> Note: Remember that files are served from the **/public/** folder as root folder, therefore any references inside your static files should look like:
+```html
+<img src="/images/cat.png">
+```
+> This requires file .../public/images/cat.png to exist.
 
 ## Plugin system
-**Requires** A compiler that supports g++ command (CLang, GCC...)
+> **Requires** A compiler that supports g++ command (CLang, GCC...)
 How it works? You put a .cpp file in the **/app/handlers/** folder. The structure of file must respect this:
 ```cpp
 #include <plugin.hpp>
@@ -92,6 +97,11 @@ PLUGIN_EXPORT IPlugin* create() {
     return new Plugin;
 }
 ```
-
-You can add any header files to **/app/headers/** and include them in your .cpp plugins. <br>
-You can also add custom build flags for a plugin by simply putting *e.g.* `//cmp:-Wall -I"app/headers/rapidjson/include"` on the first line of your .cpp file.
+### Custom Headers and Build Flags
+* You can add any header files to **/app/headers/** and include them in your .cpp plugins. <br>
+* You can also add custom build flags for a plugin by simply by putting on the first line of your .cpp file a text similar to the one from example:
+```cpp
+//cmp:-Wall -I"app/headers/rapidjson/include"
+#include <plugin.hpp>
+. . .
+```
