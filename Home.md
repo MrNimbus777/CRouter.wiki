@@ -18,6 +18,7 @@ The configuration file (.env) contains "DEFAULT_REQUEST_HANDLER=true" setting. I
 
 ## Plugin system
 > **Requires** A C++ compiler (MSVC, LLVM, GCC...). You set the command pattern in the .env in "CMP_COMMAND" setting
+
 How it works? You put a .cpp file in the **/app/handlers/** folder. The structure of file must respect this:
 ```cpp
 #include <plugin.hpp>
